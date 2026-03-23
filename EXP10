@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Online Movie Ticket Booking</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:linear-gradient(to right,#ff512f,#dd2476);
+}
+
+header{
+background:black;
+color:#ffd700;
+text-align:center;
+padding:20px;
+font-size:32px;
+font-weight:bold;
+}
+
+.login{
+text-align:center;
+padding:80px;
+color:white;
+}
+
+input{
+padding:10px;
+margin:10px;
+border-radius:5px;
+border:none;
+width:220px;
+}
+
+button{
+padding:10px 20px;
+background:#ffd700;
+color:black;
+border:none;
+border-radius:5px;
+cursor:pointer;
+font-weight:bold;
+}
+
+button:hover{
+background:#ffcc00;
+}
+
+.movies{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:30px;
+padding:40px;
+}
+
+.card{
+background:white;
+border-radius:10px;
+width:220px;
+text-align:center;
+box-shadow:0 5px 15px black;
+padding:15px;
+}
+
+.card img{
+width:100%;
+height:300px;
+object-fit:cover;
+border-radius:10px;
+}
+
+#menuPage{
+display:none;
+}
+
+#total{
+text-align:center;
+font-size:26px;
+margin-top:20px;
+color:white;
+font-weight:bold;
+}
+
+footer{
+background:black;
+color:white;
+text-align:center;
+padding:15px;
+}
+
+</style>
+
+<script>
+
+let total=0;
+
+function login(){
+
+let user=document.getElementById("username").value;
+let pass=document.getElementById("password").value;
+
+if(user!="" && pass!="")
+{
+document.getElementById("loginPage").style.display="none";
+document.getElementById("menuPage").style.display="block";
+}
+else
+{
+alert("Enter username and password");
+}
+
+}
+
+function book(movie,price){
+
+let tickets=prompt("Enter number of tickets");
+
+if(tickets>0)
+{
+total+=price*tickets;
+
+document.getElementById("message").innerHTML=
+tickets+" ticket(s) booked for "+movie;
+
+document.getElementById("total").innerHTML=
+"Total Bill: ₹"+total;
+}
+else
+{
+alert("Invalid ticket number");
+}
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<header>
+🎬 Online Movie Ticket Booking System
+</header>
+
+<!-- LOGIN PAGE -->
+
+<div id="loginPage" class="login">
+
+<h2>Login to Continue</h2>
+
+<input type="text" id="username" placeholder="Enter Username"><br>
+
+<input type="password" id="password" placeholder="Enter Password"><br>
+
+<button onclick="login()">Login</button>
+
+</div>
+
+<!-- MOVIE PAGE -->
+
+<div id="menuPage">
+
+<h2 style="text-align:center;color:white;">Select Ajith Movie</h2>
+
+<div class="movies">
+
+<div class="card">
+<img src="https://assets-in.bmscdn.com/iedb/movies/images/mobile/thumbnail/xlarge/mankatha-et00006292-1683880455.jpg">
+<h3>Mankatha</h3>
+<p>Ticket Price ₹200</p>
+<button onclick="book('Mankatha',200)">Book Ticket</button>
+</div>
+
+<div class="card">
+<img src="https://play-lh.googleusercontent.com/LqRzRvwontAQlvis3HCzb_hVSJ_wEs1ggbbupmhgFl2KiC0s8YvSqj0AjOW-9DepFdydeMTmC11RXleHyQ">
+<h3>Viswasam</h3>
+<p>Ticket Price ₹180</p>
+<button onclick="book('Viswasam',180)">Book Ticket</button>
+</div>
+
+<div class="card">
+<img src="https://survi.in/wp-content/uploads/2022/02/FMVgbOlagAEl_gR-1-1024x1024.jpeg">
+<h3>Valimai</h3>
+<p>Ticket Price ₹170</p>
+<button onclick="book('Valimai',170)">Book Ticket</button>
+</div>
+
+<div class="card">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_Eg9OS1Utzn3NtVXRaRaDwHW2RpssP4WGqA&s">
+<h3>Thunivu</h3>
+<p>Ticket Price ₹190</p>
+<button onclick="book('Thunivu',190)">Book Ticket</button>
+</div>
+
+<div class="card">
+<img src="https://upload.wikimedia.org/wikipedia/en/5/52/Vedhalam_album_cover.jpeg">
+<h3>Vedalam</h3>
+<p>Ticket Price ₹160</p>
+<button onclick="book('Vedalam',160)">Book Ticket</button>
+</div>
+
+<div class="card">
+<img src="https://c.saavncdn.com/651/Yennai-Arindhaal-Tamil-2015-20200804103154-500x500.jpg">
+<h3>Yennai Arindhaal</h3>
+<p>Ticket Price ₹210</p>
+<button onclick="book('Yennai Arindhaal',210)">Book Ticket</button>
+</div>
+
+</div>
+
+<h2 id="message" style="text-align:center;color:white;"></h2>
+
+<h2 id="total">Total Bill: ₹0</h2>
+
+</div>
+
+<footer>
+© 2026 Online Movie Ticket Booking System
+</footer>
+
+</body>
+</html>
